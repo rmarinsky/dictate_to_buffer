@@ -1,0 +1,16 @@
+[env]
+venv = ".venv"
+pip-config-file = "pip.conf"
+
+[python]
+use-local-deps = true
+
+[pypi]
+url = "https://pypi.org/simple"
+
+[install]
+dev-dependencies = true
+timeout = 300  # seconds
+
+[uv]
+index-update-interval = 604800  # 1 week in seconds
