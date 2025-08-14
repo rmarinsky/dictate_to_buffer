@@ -3,11 +3,11 @@ name = "dictate-to-buffer"
 version = "0.1.0"
 description = "Headless macOS utility for voice dictation with AI transcription"
 authors = [
-    {name = "Developer", email = "newromka@gmail.ocm"}
+    { name = "Developer", email = "newromka@gmail.ocm" }
 ]
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MIT"}
+license = { text = "MIT" }
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: MacOS X",
@@ -16,16 +16,17 @@ classifiers = [
     "Programming Language :: Python :: 3.9",
     "Topic :: Utilities"
 ]
+
 dependencies = [
     # Core API
     "openai>=1.0.0",
     # Audio processing
     "sounddevice>=0.4.6",
-    "scipy>=1.8.0",  # Used for WAV file operations
+    "scipy>=1.8.0", # Used for WAV file operations
     "numpy>=1.22.0", # Required by sounddevice
     # User interface
-    "pynput>=1.7.6",  # Keyboard monitoring
-    "pyperclip>=1.8.2",  # Clipboard operations
+    "pynput>=1.7.6", # Keyboard monitoring
+    "pyperclip>=1.8.2", # Clipboard operations
     # Configuration
     "python-dotenv>=1.1.0",
 ]
@@ -37,8 +38,8 @@ dev = [
     # Code formatting and quality
     "black>=23.0.0",
     "isort>=5.12.0",
-    "ruff>=0.0.262",  # Faster Python linter
-    "pre-commit>=3.3.0",  # Git hooks management
+    "ruff>=0.0.262", # Faster Python linter
+    "pre-commit>=3.3.0", # Git hooks management
     # Type checking
     "mypy>=1.0.0",
     "types-pyperclip>=1.8.2",
@@ -56,7 +57,7 @@ requires = ["setuptools>=61.0", "wheel>=0.37.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = { "" = "src" }
 packages = ["dictate_to_buffer"]
 
 [tool.black]
