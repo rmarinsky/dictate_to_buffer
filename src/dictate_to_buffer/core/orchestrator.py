@@ -111,9 +111,7 @@ class DictationOrchestrator:
         result = self._audio_recorder.record(request)
 
         if result.success:
-            self._logger.info(f"Audio recorded successfully. Speech duration: {result.speech_duration:.1f}s")
-            if not result.has_speech:
-                self._logger.warning("Low speech activity detected")
+            self._logger.info("Audio recorded successfully")
         else:
             self._logger.error(f"Audio recording failed: {result.error_message}")
 

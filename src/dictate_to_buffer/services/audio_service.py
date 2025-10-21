@@ -45,9 +45,6 @@ class AudioRecorder(AudioRecorderInterface):
             # Save audio to file
             self._save_audio_file(audio_data, output_file, request.audio_config.sample_rate)
 
-            # Analyze speech activity
-            speech_duration = self._analyze_speech_activity(audio_data, request.audio_config.sample_rate)
-
             # Optimize if requested and available
             final_file = output_file
             if request.enable_optimization and self._optimizer and self._optimizer.is_available():
@@ -66,7 +63,6 @@ class AudioRecorder(AudioRecorderInterface):
                 success=True,
                 audio_file=final_file,
                 stop_key=stop_key,
-                speech_duration=speech_duration,
             )
 
         except Exception as e:
@@ -155,35 +151,6 @@ class AudioRecorder(AudioRecorderInterface):
             self._logger.debug(f"Audio saved to {output_file} ({file_size / 1024:.1f} KB)")
         except Exception as e:
             raise AudioRecordingError(f"Failed to save audio file: {e}") from e
-
-    def _analyze_speech_activity(self, audio_data: np.ndarray, sample_rate: int) -> float:
-        """Analyze audio for speech activity and return duration in seconds."""
-        if len(audio_data) == 0:
-            return 0.0
-
-        # Convert to float for analysis
-        audio_float = audio_data.astype(np.float32) / np.iinfo(np.int16).max
-
-        # Analyze in 100ms windows
-        window_size = int(0.1 * sample_rate)
-        hop_size = window_size // 2
-
-        speech_frames = 0
-        total_frames = 0
-        silence_threshold = 0.01
-
-        for i in range(0, len(audio_float) - window_size, hop_size):
-            window = audio_float[i : i + window_size]
-            energy = np.sqrt(np.mean(window**2))
-
-            if energy > silence_threshold:
-                speech_frames += 1
-            total_frames += 1
-
-        if total_frames == 0:
-            return 0.0
-
-        return (speech_frames * hop_size) / sample_rate
 
     def _parse_stop_key(self, stop_key_str: Optional[str]) -> Optional[StopKey]:
         """Parse stop key string to enum."""

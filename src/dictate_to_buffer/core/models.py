@@ -58,13 +58,7 @@ class RecordingResult:
     success: bool
     audio_file: Optional[str] = None
     stop_key: Optional[StopKey] = None
-    speech_duration: Optional[float] = None
     error_message: Optional[str] = None
-
-    @property
-    def has_speech(self) -> bool:
-        """Check if recording contains speech."""
-        return self.speech_duration is not None and self.speech_duration > 0.5
 
 
 @dataclass

@@ -20,8 +20,6 @@ class ApplicationConfig:
 
     # Audio optimization settings
     ffmpeg_timeout: int = 30
-    silence_threshold: float = 0.01
-    min_speech_duration: float = 0.5
 
 
 class ConfigurationManager:
@@ -87,8 +85,6 @@ class ConfigurationManager:
             log_level=os.getenv("DICTATE_LOG_LEVEL", "INFO"),
             temp_dir=os.getenv("DICTATE_TEMP_DIR"),
             ffmpeg_timeout=int(os.getenv("DICTATE_FFMPEG_TIMEOUT", "30")),
-            silence_threshold=float(os.getenv("DICTATE_SILENCE_THRESHOLD", "0.01")),
-            min_speech_duration=float(os.getenv("DICTATE_MIN_SPEECH_DURATION", "0.5")),
         )
 
 
