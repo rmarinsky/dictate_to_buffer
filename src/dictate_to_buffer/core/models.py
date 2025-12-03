@@ -106,3 +106,22 @@ class DictationConfig:
     def to_audio_config(self) -> AudioConfig:
         """Convert to audio configuration."""
         return AudioConfig.from_quality(self.audio_quality)
+
+
+@dataclass
+class VideoProcessingRequest:
+    """Request for video processing."""
+
+    video_file: str
+    output_file: Optional[str] = None
+    audio_quality: AudioQuality = AudioQuality.MEDIUM
+
+
+@dataclass
+class VideoProcessingResult:
+    """Result of video processing operation."""
+
+    success: bool
+    output_file: Optional[str] = None
+    transcription_text: str = ""
+    error_message: Optional[str] = None

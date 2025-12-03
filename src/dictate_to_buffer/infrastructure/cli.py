@@ -63,14 +63,19 @@ class CLIInterface:
         """Create and configure the command-line argument parser."""
         parser = argparse.ArgumentParser(
             prog="dictate",
-            description="Dictate to Buffer - Voice dictation with AI transcription for macOS",
+            description="Dictate to Buffer - Voice dictation and video transcription with AI for macOS",
             epilog="""
 Examples:
+  # Voice dictation mode
   dictate                          # Start recording with default settings
   dictate --quality high          # Use high-quality audio recording
   dictate --duration 30           # Record for maximum 30 seconds
   dictate --no-optimize           # Skip audio optimization
   dictate --no-paste              # Only copy to clipboard, never auto-paste
+
+  # Video transcription mode
+  dictate --video video.mp4       # Transcribe video and save to markdown
+  dictate --video meeting.mov --output notes.md  # Custom output file
             """,
             formatter_class=argparse.RawDescriptionHelpFormatter,
         )
@@ -129,6 +134,23 @@ Examples:
             "--info",
             action="store_true",
             help="Show system information and requirements, then exit",
+        )
+
+        # Video processing mode
+        parser.add_argument(
+            "--video",
+            type=str,
+            metavar="VIDEO_FILE",
+            help="Process video file and transcribe audio (saves to markdown file)",
+        )
+
+        # Output file for video transcription
+        parser.add_argument(
+            "--output",
+            "-o",
+            type=str,
+            metavar="OUTPUT_FILE",
+            help="Output markdown file for video transcription (default: auto-generated)",
         )
 
         return parser

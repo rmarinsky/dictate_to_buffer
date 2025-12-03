@@ -12,7 +12,13 @@
       "Bash(mkdir:*)",
       "Bash(cp:*)",
       "Bash(mv:*)",
-      "Bash(rm:*)"
+      "Bash(rm:*)",
+      "Bash(python3 -m build:*)",
+      "Bash(pip3 install:*)",
+      "Bash(uv build:*)",
+      "Bash(python3:*)",
+      "Bash(source:*)",
+      "Bash(ffmpeg:*)"
     ],
     "deny": [],
     "ask": []

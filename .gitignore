@@ -154,3 +154,16 @@ venv.bak/
 *.ogg
 *.flac
 *.iml
+
+# Video files (test files)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.flv
+*.wmv
+*.m4v
+
+# Generated transcription files
+*_transcription_*.md

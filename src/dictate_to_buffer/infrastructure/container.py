@@ -10,10 +10,12 @@ from ..core.interfaces import (
     TranscriptionServiceInterface,
 )
 from ..core.orchestrator import DictationOrchestrator
+from ..core.video_orchestrator import VideoOrchestrator
 from ..services.audio_service import AudioRecorder, FFmpegAudioOptimizer
 from ..services.clipboard_service import SystemClipboardService
 from ..services.system_info_service import SystemInfoService
 from ..services.transcription_service import OpenAITranscriptionService
+from ..services.video_extractor_service import VideoExtractorService
 from ..utils.file_utils import FileManager
 from .config import ApplicationConfig, ConfigurationManager
 from .logging_config import LoggerFactory
@@ -38,6 +40,7 @@ class ServiceContainer:
         self._transcription_service: Optional[TranscriptionServiceInterface] = None
         self._clipboard_service: Optional[ClipboardServiceInterface] = None
         self._system_info_service: Optional[SystemInfoService] = None
+        self._video_extractor: Optional[VideoExtractorService] = None
 
     def get_logger(self, verbose: bool = False) -> LoggerInterface:
         """Get logger instance."""
@@ -102,6 +105,25 @@ class ServiceContainer:
             audio_recorder=self.get_audio_recorder(verbose),
             transcription_service=self.get_transcription_service(verbose),
             clipboard_service=self.get_clipboard_service(verbose),
+            file_manager=self.get_file_manager(),
+            logger=self.get_logger(verbose),
+        )
+
+    def get_video_extractor(self, verbose: bool = False) -> VideoExtractorService:
+        """Get video extractor service instance."""
+        if self._video_extractor is None:
+            logger = self.get_logger(verbose)
+            self._video_extractor = VideoExtractorService(
+                file_manager=self.get_file_manager(),
+                logger=logger,
+            )
+        return self._video_extractor
+
+    def get_video_orchestrator(self, verbose: bool = False) -> VideoOrchestrator:
+        """Get video orchestrator instance."""
+        return VideoOrchestrator(
+            video_extractor=self.get_video_extractor(verbose),
+            transcription_service=self.get_transcription_service(verbose),
             file_manager=self.get_file_manager(),
             logger=self.get_logger(verbose),
         )

@@ -3,5 +3,8 @@
   <component name="Black">
     <option name="sdkName" value="uv (dictate_to_buffer)" />
   </component>
+  <component name="ExtraIDETweaksSettingsProject">
+    <option name="enableOpenEditorsShowRecentFiles" value="false" />
+  </component>
   <component name="ProjectRootManager" version="2" project-jdk-name="uv (dictate_to_buffer)" project-jdk-type="Python SDK" />
 </project>
